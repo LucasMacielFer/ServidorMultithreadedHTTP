@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabalho 3 - Redes de Computadores</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e3a5f 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 16px;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 32px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(74, 222, 128, .12);
+      color: var(--ok);
+      border: 1px solid rgba(74, 222, 128, .4);
+      padding: 4px 14px; border-radius: 999px;
+      font-size: .85rem; font-weight: 600;
+    }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 0 8px var(--ok);
+    }
+    h1 { font-size: 2.2rem; margin: 16px 0 8px; }
+    header p { color: var(--muted); margin: 0; }
+    section {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+    ol { padding-left: 1.2rem; margin: 0; }
+    li { margin-bottom: 14px; }
+    pre {
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 8px 0 0;
+      overflow-x: auto;
+      font-size: .9rem;
+    }
+    code { font-family: ui-monospace, "Fira Code", Consolas, monospace; color: #a5f3fc; }
+    p code, li > code, td code {
+      background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    th { color: var(--muted); font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Servidor online</span>
+      <h1>Servidor HTTP Funcional</h1>
+      <p>Se você está vendo esta página, o servidor TCP aceitou a conexão e processou o GET corretamente.</p>
+    </header>
+
+    <section>
+      <h2>Como fazer o GET</h2>
+      <ol>
+        <li>
+          <strong>Pelo navegador:</strong> acesse o endereço do servidor.
+          <pre><code>http://localhost:2005/</code></pre>
+        </li>
+        <li>
+          <strong>Pelo curl:</strong> envie a requisição pelo terminal.
+          <pre><code>curl -v http://localhost:2005/index.html</code></pre>
+        </li>
+        <li>
+          <strong>Via IPv6:</strong> use a porta IPv6 do servidor.
+          <pre><code>curl -v "http://[::1]:2026/"</code></pre>
+        </li>
+        <li>
+          <strong>Manualmente com netcat:</strong> escreva a requisição HTTP na mão.
+          <pre><code>printf 'GET /index.html HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' | nc localhost 2005</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Anatomia da requisição</h2>
+      <pre><code>GET /index.html HTTP/1.1
+Host: localhost:2005
+Connection: close
+</code></pre>
+      <table>
+        <tr><th>Parte</th><th>Descrição</th></tr>
+        <tr><td><code>GET</code></td><td>Método: pede um recurso ao servidor</td></tr>
+        <tr><td><code>/index.html</code></td><td>Caminho do recurso solicitado</td></tr>
+        <tr><td><code>HTTP/1.1</code></td><td>Versão do protocolo</td></tr>
+        <tr><td><code>Host</code></td><td>Cabeçalho obrigatório no HTTP/1.1</td></tr>
+        <tr><td>Linha em branco</td><td>Marca o fim dos cabeçalhos</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Portas do servidor</h2>
+      <table>
+        <tr><th>Protocolo</th><th>Porta</th></tr>
+        <tr><td>IPv4</td><td><code>2005</code></td></tr>
+        <tr><td>IPv6</td><td><code>2026</code></td></tr>
+      </table>
+    </section>
+
+    <footer>Trabalho 3 · Redes de Computadores · UTFPR</footer>
+  </main>
+</body>
+</html>
