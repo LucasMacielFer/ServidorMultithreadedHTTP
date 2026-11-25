@@ -8,13 +8,15 @@
 #include "server/connectionThread.h"
 
 #define SERVER_BUCKET_PATH "server_bucket"
+#define HTML_BUCKET_PATH "html"
 
 namespace Server
 {
     class Server
     {
     private:
-        FileTransfer::FileSerializer serializer;
+        FileTransfer::FileSerializer fileBucket;
+        FileTransfer::FileSerializer htmlBucket;
         std::atomic<bool> running;
 
         Network::TcpSocket listener4;
@@ -36,7 +38,7 @@ namespace Server
         void stop();
 
         void log(const std::string& line);
-        void broadcast(const std::string& text);
         const FileTransfer::FileSerializer& fileSerializer() const;
+        const FileTransfer::FileSerializer& htmlSerializer() const;
     };
 }

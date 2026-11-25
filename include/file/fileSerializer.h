@@ -4,8 +4,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
-#include "file/sha256.h"
-#include "protocol/protocol.h"
+#include "protocol/protoHTTP.h"
 
 namespace FileTransfer
 {
@@ -38,6 +37,6 @@ namespace FileTransfer
     public:
         FileSerializer(std::filesystem::path bucketRoot);
         ~FileSerializer();
-        bool open(const std::string& requestedName, FileTransferSession& session, Protocol::FileErrorReason& outError) const;
+        bool open(const std::string& requestedName, FileTransferSession& session, ProtoHTTP::StatusCode& outError) const;
     };
 }

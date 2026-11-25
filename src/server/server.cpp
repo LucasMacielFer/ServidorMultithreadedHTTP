@@ -8,7 +8,8 @@
 namespace Server
 {
     Server::Server() :
-        serializer(SERVER_BUCKET_PATH),
+        fileBucket(SERVER_BUCKET_PATH),
+        htmlBucket(HTML_BUCKET_PATH),
         running(false),
         listener4(false),
         listener6(true)
@@ -42,7 +43,7 @@ namespace Server
             log("AVISO: IPv6 indisponivel, escutando apenas em IPv4.");
 
         running = true;
-        log("Servidor escutando nas portas " + std::to_string(SERVER_PORT_IPV4) + " (IPv4) e " + std::to_string(SERVER_PORT_IPV6) + " (IPv6). Digite uma mensagem e ENTER para enviar a todos os clientes.");
+        log("Servidor escutando nas portas " + std::to_string(SERVER_PORT_IPV4) + " (IPv4) e " + std::to_string(SERVER_PORT_IPV6) + " (IPv6).");
 
         acceptLoop();
         shutdown();
@@ -120,16 +121,13 @@ namespace Server
         std::cout << line << std::endl;
     }
 
-    void Server::broadcast(const std::string& text)
-    {
-        std::lock_guard<std::mutex> lock(connectionsMutex);
-
-        for (ConnectionThread& connection : connections)
-            connection.sendChat(text);
-    }
-
     const FileTransfer::FileSerializer& Server::fileSerializer() const
     {
-        return serializer;
+        return fileBucket;
+    }
+
+    const FileTransfer::FileSerializer& Server::htmlSerializer() const
+    {
+        return htmlBucket;
     }
 }

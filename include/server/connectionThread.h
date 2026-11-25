@@ -4,7 +4,9 @@
 #include <string>
 #include <thread>
 #include "network/tcpSocket.h"
-#include "protocol/parser.h"
+#include "protocol/HTTPbuilder.h"
+#include "protocol/HTTPparser.h"
+#include "file/fileSerializer.h"
 
 namespace Server
 {
@@ -22,11 +24,10 @@ namespace Server
         std::atomic<bool> stopRequested;
         std::atomic<bool> finished;
 
-        protoHTTP::Parser* parser;
-
         void run();
-        bool send(/*TODO*/);
-        bool handleRequest(/*TODO*/);
+        bool send(ProtoHTTP::StatusCode status, ProtoHTTP::ContentType type,
+                  FileTransfer::FileTransferSession* file, bool keepAlive);
+        bool handleRequest(const std::string& request);
 
     public:
         ConnectionThread(bool ipv6, Server& server);
@@ -41,5 +42,6 @@ namespace Server
         void stop();
         void join();
         bool isFinished() const;
+        const std::string& getLabel() const;
     };
 }

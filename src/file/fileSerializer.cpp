@@ -94,18 +94,18 @@ namespace FileTransfer
     {
     }
 
-    bool FileSerializer::open(const std::string& requestedName, FileTransferSession& session, Protocol::FileErrorReason& outError) const
+    bool FileSerializer::open(const std::string& requestedName, FileTransferSession& session, ProtoHTTP::StatusCode& outError) const
     {
         if (requestedName.empty() || requestedName.find("..") != std::string::npos)
         {
-            outError = Protocol::PERMISSION_DENIED;
+            outError = ProtoHTTP::FORBIDDEN;
             return false;
         }
 
         const std::filesystem::path requested(requestedName);
         if (requested.is_absolute())
         {
-            outError = Protocol::PERMISSION_DENIED;
+            outError = ProtoHTTP::FORBIDDEN;
             return false;
         }
 
@@ -114,19 +114,19 @@ namespace FileTransfer
 
         if (ec || !isInside(bucketRoot, candidate))
         {
-            outError = Protocol::PERMISSION_DENIED;
+            outError = ProtoHTTP::FORBIDDEN;
             return false;
         }
 
         if (!std::filesystem::exists(candidate, ec) || !std::filesystem::is_regular_file(candidate, ec))
         {
-            outError = Protocol::NOT_FOUND;
+            outError = ProtoHTTP::NOT_FOUND;
             return false;
         }
 
         if (!session.open(candidate))
         {
-            outError = Protocol::NOT_FOUND;
+            outError = ProtoHTTP::NOT_FOUND;
             return false;
         }
 
